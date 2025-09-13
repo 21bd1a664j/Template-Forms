@@ -1,0 +1,37 @@
+<p>login-form works!</p>
+
+
+<form [formGroup]="loginForm" (submit)="onSubmit()" [hidden]="submitted">
+    <label for="userName">User Name:<span style="color: red;">*</span> </label>
+    <input type="text" formControlName="userName" id="userName">
+    <div *ngIf="loginForm.controls.userName.invalid && (loginForm.controls.userName.dirty || loginForm.controls.userName.touched)"
+        class="alert alert-danger">
+        <p *ngIf="loginForm.controls.userName.errors?.['required']">
+            User Name is required
+        </p>
+        <p *ngIf="loginForm.controls.userName.errors?.['minlength']">
+            UserName must be atleast 10 letters
+        </p>
+    </div>
+    <br/>
+    <label for="password">Password:<span style="color: red;">*</span> </label>
+    <input type="password" formControlName="password" id="password">
+    <div *ngIf="loginForm.controls.password.invalid && (loginForm.controls.password.dirty || loginForm.controls.password.touched)"
+        class="alert alert-danger">
+        <p *ngIf="loginForm.controls.password.errors?.['required']">
+            Password is required
+        </p>
+        <p *ngIf="loginForm.controls.password.errors?.['minlength']">
+            Password is too short
+        </p>
+    </div>
+    <br/>
+    <a (click)="getHint()" class="text-secondary">Password Hint</a>
+    <p *ngIf="hint" class="text-warning">It is your mobile number</p>
+    <button type="submit" [disabled]="!loginForm.valid" class="btn btn-success">Login</button>
+</form>
+
+<div *ngIf="submitted">
+    <p>Successfully Logined</p>
+</div> 
+
